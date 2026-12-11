@@ -65,6 +65,15 @@ device**. Once the Dot is your default device, speech lands on the Dot.
 Nothing is sent *to* the Dot as a command — to the Dot it's just audio
 over Bluetooth, exactly like music from a phone.
 
+## Advanced: control Alexa itself (PC → Alexa)
+
+The audio bridge above just feeds the Dot sound. If you want to *command the
+Dot* from your PC — make it **speak**, set **volume**, start a **timer** (which
+shows on the LED clock), or run any spoken command — see the
+[`alexa/`](alexa/) folder. That path uses Amazon's unofficial Alexa API and a
+one-time Amazon login (done in your browser; your password stays local). Read
+`alexa/README.md` first — it has caveats.
+
 ## Roadmap
 
 - Target the Dot directly without changing your default device

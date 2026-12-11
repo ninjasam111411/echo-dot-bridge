@@ -1,0 +1,9 @@
+{
+  "name": "echo-dot-alexa-control",
+  "version": "1.0.0",
+  "description": "Control an Amazon Echo (speak, volume, timers, routines) from the PC via Amazon's unofficial Alexa API.",
+  "private": true,
+  "dependencies": {
+    "alexa-remote2": "^7.0.0"
+  }
+}
