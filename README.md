@@ -36,6 +36,18 @@ software to use it as your PC's voice. (Newer Dots, including the 3rd-gen
   ```
 - **Wire it to an event:** see `announce.ps1` for a copy-paste pattern.
 
+## Terminal command
+
+Want `dot-say` available from any terminal (CMD or PowerShell), anywhere?
+
+1. Double-click **`install-path.bat`** once (adds this folder to your PATH).
+2. Open a **new** terminal and run:
+   ```
+   dot-say Hello from the terminal
+   dot-say "Backup finished"
+   ```
+   The Dot speaks whatever you type.
+
 ## Files
 
 | File | What it does |
