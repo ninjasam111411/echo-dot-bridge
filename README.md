@@ -61,6 +61,15 @@ like music from a phone. Your PC does all the thinking; the Dot is the mouth.
 
 If you ever want those, they're a different, cloud-based project.
 
+## Rooting / custom firmware (research)
+
+Want to actually replace the firmware and run your own software? That's a
+hardware project (open the case, solder, real brick risk) and there's no
+published exploit for the 3rd-gen-with-clock yet. The full writeup — how your
+MT8516 chip compares to the already-cracked models, the MediaTek BootROM
+exploit, the step-by-step, and the one diagnostic that tells you if yours is
+crackable — is in [`rooting/ROOTING.md`](rooting/ROOTING.md).
+
 ## Notes on rooting
 
 This project does **not** root or modify the Dot — it uses it as a normal
