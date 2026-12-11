@@ -1,95 +1,72 @@
 # echo-dot-bridge
 
-Make your Windows PC talk through an **Amazon Echo Dot** — no cloud, no
-Alexa skill, no account linking. Pair the Dot as a plain Bluetooth
-speaker and let any script, build step, or scheduled task speak through
-it ("Build finished", "Server is down", "Good morning").
-
-It's a tiny, honest bridge: Windows' built-in text-to-speech out → the
-Dot's speaker in, over Bluetooth.
+Turn an **Amazon Echo Dot** into your PC's voice and speaker — over **Bluetooth
+only**, with **no Alexa account, no login, no cloud**. Pair the Dot as a plain
+Bluetooth speaker and your PC can speak through it, play audio through it, and
+set its volume.
 
 ## Why
 
-An Echo Dot is cheap and has a decent speaker. Over Bluetooth it's just
-an audio sink, so you don't need to jailbreak it or touch Amazon's
-software to use it as your PC's voice. (Newer Dots, including the 3rd-gen
-**Clock** model, have no public jailbreak anyway — see
-[Notes](#notes-on-rooting).)
+Over Bluetooth, an Echo Dot is just an audio sink (plus AVRCP for volume). You
+don't need to jailbreak it or sign into anything to use it as a PC speaker you
+can script. Everything here is local.
 
 ## Setup (one time)
 
-1. Put the Dot in pairing mode: say **"Alexa, pair"**, or hold the
-   **Action button** (single dot, on top) ~8 seconds until the ring
-   turns **orange**.
-2. On the PC: **Settings → Bluetooth & devices → Add device → Bluetooth**,
-   pick **Echo Dot-XXXX**.
-3. Windows usually makes it the default output automatically. If not:
-   **Settings → System → Sound → Output** and select the Dot.
+1. Put the Dot in pairing mode: say **"Alexa, pair"**, or hold the **Action
+   button** (single dot on top) ~8 seconds until the ring turns **orange**.
+2. PC: **Settings → Bluetooth & devices → Add device → Bluetooth**, pick
+   **Echo Dot-XXXX**.
+3. Windows usually makes it the default output. If not: **Settings → System →
+   Sound → Output** → select the Dot.
+4. (Optional) Double-click **`install-path.bat`** once to use the commands from
+   any terminal, anywhere.
 
-## Use
+## Commands
 
-- **Test it:** double-click `test-hello.bat`. The Dot should speak.
-- **Say something:** double-click `say-to-dot.bat`, type a line, press Enter.
-- **From your own script:**
-  ```
-  powershell -ExecutionPolicy Bypass -File dot-say.ps1 -Message "Deploy done"
-  ```
-- **Wire it to an event:** see `announce.ps1` for a copy-paste pattern.
+From any terminal (after `install-path.bat`):
 
-## Terminal command
+```
+dot-say Hello, this is the PC talking
+dot-play "C:\Music\song.mp3"
+dot-vol 40
+```
 
-Want `dot-say` available from any terminal (CMD or PowerShell), anywhere?
+| Command | Does |
+|---------|------|
+| `dot-say <text>`   | Speak text through the Dot (Windows TTS). |
+| `dot-play <file>`  | Play a wav/mp3/wma file through the Dot. |
+| `dot-vol <0-100>`  | Set the Dot's volume (sent over Bluetooth/AVRCP). |
 
-1. Double-click **`install-path.bat`** once (adds this folder to your PATH).
-2. Open a **new** terminal and run:
-   ```
-   dot-say Hello from the terminal
-   dot-say "Backup finished"
-   ```
-   The Dot speaks whatever you type.
-
-## Files
-
-| File | What it does |
-|------|--------------|
-| `dot-say.ps1`    | The bridge. Speaks text out the default playback device. |
-| `test-hello.bat` | Double-click to hear a test line (no typing). |
-| `say-to-dot.bat` | Double-click, type a line, hear it on the Dot. |
-| `announce.ps1`   | Example of calling the bridge from your own scripts. |
+Prefer clicking? `test-hello.bat` (speak test), `say-to-dot.bat` (type a line),
+`test-sound.bat` (play a Windows sound). `announce.ps1` shows how to call the
+bridge from your own scripts, builds, or scheduled tasks.
 
 ## How it works
 
-`dot-say.ps1` uses .NET's `System.Speech.Synthesis` (built into
-Windows) to render speech and play it to the **current default output
-device**. Once the Dot is your default device, speech lands on the Dot.
-Nothing is sent *to* the Dot as a command — to the Dot it's just audio
-over Bluetooth, exactly like music from a phone.
+Everything plays to the **current default output device**. Once the Dot is your
+default, speech and audio land on the Dot over Bluetooth. Nothing is sent *to*
+the Dot as a command except AVRCP volume — to the Dot it's just audio, exactly
+like music from a phone. Your PC does all the thinking; the Dot is the mouth.
 
-## Advanced: control Alexa itself (PC → Alexa)
+## What Bluetooth can't do (honest limits)
 
-The audio bridge above just feeds the Dot sound. If you want to *command the
-Dot* from your PC — make it **speak**, set **volume**, start a **timer** (which
-shows on the LED clock), or run any spoken command — see the
-[`alexa/`](alexa/) folder. That path uses Amazon's unofficial Alexa API and a
-one-time Amazon login (done in your browser; your password stays local). Read
-`alexa/README.md` first — it has caveats.
+- **No custom text on the LED clock display.** That display is driven only by
+  Amazon's firmware/cloud; there's no Bluetooth channel to it. Custom text is
+  only possible via a cloud Alexa *skill* (voice-triggered), which needs an
+  Amazon account.
+- **No "control Alexa"** (announcements, routines, timers *from the PC*).
+  Those also require Amazon's cloud and a login. This project is deliberately
+  login-free, so they're out of scope.
 
-## Roadmap
-
-- Target the Dot directly without changing your default device
-  (via the `AudioDeviceCmdlets` PowerShell module).
-- Play arbitrary `.wav`/`.mp3` files, not just speech.
-- Auto-reconnect the Dot when it drops.
+If you ever want those, they're a different, cloud-based project.
 
 ## Notes on rooting
 
-This project does **not** root or modify the Dot — it uses it as a
-normal Bluetooth speaker, which is fully supported and reversible.
-
-For reference: older Echo hardware (e.g. the **2nd-gen Dot**, 2016) can
-be rooted over USB, and some older models have custom LineageOS ROMs.
-The **3rd-gen Dot with Clock** has no known public jailbreak. Whichever
-you have, Bluetooth audio works the same.
+This project does **not** root or modify the Dot — it uses it as a normal
+Bluetooth speaker, which is supported and reversible. Older Echo hardware
+(e.g. the 2nd-gen Dot, 2016) can be rooted over USB; the 3rd-gen Dot with Clock
+has no known public jailbreak. Either way, Bluetooth audio works the same.
 
 ## License
 
